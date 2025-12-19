@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Kerja GTS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- side bar -->
+
+<div class="sidebar">
+  <h2>Laporan</h2>
+
+  <a href="#" id="menu-dashboard">
+    <i class="fa-solid fa-house"></i>
+    Dashboard
+  </a>
+
+  <a href="#" id="menu-master">
+     <i class="fa-solid fa-users"></i> Master Data
+  </a>
+ 
+
+  <a href="#" id="menu-kunjungan">
+    <i class="fa-solid fa-location-dot"></i>
+    Kunjungan
+  </a>
+
+  <a href="#" id="menu-kegiatan">
+    <i class="fa-solid fa-clipboard-list"></i>
+    Kegiatan
+  </a>
+
+  <a href="#" id="menu-saran">
+    <i class="fa-solid fa-comments"></i>
+    Saran
+  </a>
+
+
+  <a href="#" id="menu-profil">
+    <i class="fa-solid fa-user"></i>
+    Profil Saya
+  </a>
+
+  <a href="#" onclick="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+  </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <div class="header">
+  <div class="header-left">
+    <h1>Laporan Kerja GTS</h1>
+    <p>Sistem laporan kegiatan & kunjungan</p>
+  </div>
+
+  <div class="header-right" onclick="showProfilFromHeader()">
+  <img
+    id="headerFoto"
+    src="img/profile.png"
+    class="header-avatar"
+  />
+
+  <div class="header-user">
+    <div id="headerNama" class="header-nama">
+      User
+    </div>
+    <div id="headerRole" class="header-role">
+      -
+    </div>
+  </div>
+</div>
+</div>
+
+
+<div id="userInfo" style="display:none"></div>
+
+
+  <div id="page-profil" style="display:none" class="card">
+  <h2>Profil Saya</h2>
+
+  <div class="profile-form">
+    <div class="foto-wrapper">
+      <img id="fotoPreview" src="img/profile.png" class="profile-big">
+      <input type="file" id="fotoInput" accept="image/*">
+    </div>
+
+    <input type="text" id="profilUsername" disabled>
+    <input type="text" id="profilNama" placeholder="Nama Lengkap">
+
+    <input type="password" id="profilPassword" placeholder="Password Baru">
+
+    <button type="button" onclick="simpanProfil()" class="btn-primary">
+      Simpan Perubahan
+    </button>
+  </div>
+</div>
+
+
+  <!-- PAGE: DASHBOARD -->
+  <div id="page-dashboard" class="card">
+    <h3>Dashboard</h3>
+    <p>Selamat datang di sistem laporan kerja.</p>
+  </div>
+
+  <!-- PAGE: KUNJUNGAN -->
+ <div id="page-kunjungan" class="card" style="display:none">
+  <h3>Laporan Kunjungan</h3>
+
+  <!-- BAR TOGGLE -->
+  <div class="toggle-bar" onclick="toggleFormKunjungan()">
+  <i class="fa-solid fa-circle-plus"></i>
+  Tambah Laporan Kunjungan
+</div>
+
+
+  <!-- FORM (DISIMPAN) -->
+  <!-- FORM (DISIMPAN) -->
+<div id="formKunjungan" class="form-card" style="display:none">
+  <input type="date" id="kunjunganTanggal">
+  <input type="text" id="kunjunganMitra" placeholder="Nama Mitra">
+  <textarea id="kunjunganKeterangan" placeholder="Keterangan"></textarea>
+  <button class="btn-simpan" onclick="simpanKunjungan()">Simpan</button>
+</div>
+
+
+  <!-- TABEL -->
+  <table>
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Mitra</th>
+        <th>Keterangan</th>
+        <th>diinput oleh</th>
+        <th>aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelKunjungan"></tbody>
+  </table>
+</div>
+
+
+
+  <!-- PAGE: KEGIATAN -->
+  <!-- PAGE: KEGIATAN -->
+<div id="page-kegiatan" class="card" style="display:none">
+
+  <!-- BAR TOGGLE -->
+  <div class="toggle-bar" onclick="toggleFormKegiatan()">
+  <i class="fa-solid fa-circle-plus"></i>
+  Tambah Laporan Kegiatan
+</div>
+
+
+  <!-- FORM KEGIATAN -->
+  <div id="formKegiatan" class="form-card" style="display:none">
+    <input type="date" id="kegiatanTanggal">
+    <input type="text" id="kegiatanJudul" placeholder="Judul Kegiatan">
+    <textarea id="kegiatanDeskripsi" placeholder="Deskripsi Kegiatan"></textarea>
+    <button class="btn-simpan" onclick="simpanKegiatan()">Simpan</button>
+  </div>
+
+  <!-- TABEL -->
+  <table>
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Kegiatan</th>
+        <th>Deskripsi</th>
+         <th>diinput oleh</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelKegiatan"></tbody>
+  </table>
+
+</div>
+
+<!-- PAGE: MASTER DATA -->
+<div id="page-master" class="card" style="display:none">
+
+  <div class="toggle-bar" onclick="bukaFormAkun()">
+    <i class="fa-solid fa-user-plus"></i> Tambah Akun
+  </div>
+
+  <div id="formAkun" class="form-card" style="display:none">
+    <input id="akunUsername" placeholder="Username">
+    <input id="akunNama" placeholder="Nama">
+    <input id="akunPassword" type="password" placeholder="Password">
+    <select id="akunRole">
+      <option value="">Pilih Role</option>
+      <option value="Admin">Admin</option>
+      <option value="Staff">Staff</option>
+    </select>
+    <button onclick="simpanAkun()">Simpan Akun</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Nama</th>
+        <th>Role</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelAkun"></tbody>
+  </table>
+
+</div>
+
+<!-- PAGE: SARAN -->
+<div id="page-saran" class="card" style="display:none">
+  <h3>💬 Saran Kunjungan</h3>
+
+  <p id="infoSaran"></p>
+
+  <textarea id="inputSaran" placeholder="Tulis saran..."></textarea>
+
+  <button class="btn-primary" onclick="simpanSaran()">
+    Simpan Saran
+  </button>
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

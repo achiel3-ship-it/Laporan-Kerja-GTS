@@ -1,0 +1,576 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+  background:#f1f5f9;
+  color:#111827;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  width:240px;
+  height:100vh;
+  background:linear-gradient(180deg,#1e3a8a,#0f172a);
+  padding:30px 20px;
+}
+
+.sidebar h2{
+  color:white;
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.sidebar a{
+  display:block;
+  color:#e5e7eb;
+  text-decoration:none;
+  padding:14px;
+  border-radius:10px;
+  margin-bottom:12px;
+  transition:.3s;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,.15);
+  transform:translateX(6px);
+}
+
+/* MAIN */
+.main{
+  margin-left:260px;
+  padding:30px;
+}
+
+.header{
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  color:white;
+  padding:30px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+/* kunjungn */
+
+form {
+  margin-bottom: 20px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+}
+
+table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* aksi */ 
+
+.btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-edit {
+  background: #facc15;
+  color: #000;
+  margin-right: 5px;
+}
+
+.btn-hapus {
+  background: #ef4444;
+  color: white;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+button {
+  width: fit-content;
+}
+
+.toggle-bar {
+  background: #2563eb;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.toggle-bar:hover {
+  background: #1d4ed8;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* CARD FORM */
+.form-card {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+/* GRID INPUT */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* INPUT STYLE */
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #2563eb33;
+}
+
+/* TEXTAREA */
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* BUTTON */
+.form-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.form-action button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-action button:hover {
+  background: #1d4ed8;
+}
+
+/* ===== FORM LAPORAN KUNJUNGAN ===== */
+
+.form-card {
+  padding: 24px;
+  margin-top: 20px;
+  margin-bottom: 32px;
+}
+
+/* Semua input & textarea */
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 14px 16px;      /* bikin tinggi input */
+  margin-bottom: 20px;     /* JARAK ANTAR INPUT */
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1.5px solid #cfd8e3;
+  outline: none;
+}
+
+/* Khusus textarea */
+.form-card textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Efek fokus */
+.form-card input:focus,
+.form-card textarea:focus {
+  border-color: #2563eb;
+}
+
+/* Tombol simpan */
+.form-card button,
+.form-card .btn-simpan {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Bar tambah laporan */
+.add-bar {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+
+
+/* tulisan kunjungan*/ 
+
+#page-kunjungan h3 {
+  display: none;
+}
+
+
+/* kegiatan */
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* INI YANG NGATUR JARAK */
+  margin-bottom: 24px;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #cfd8ea;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group button {
+  width: 120px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #2b60e6;
+  color: white;
+  cursor: pointer;
+}
+
+
+.toggle-bar i {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.toggle-bar:hover i {
+  transform: rotate(90deg);
+}
+
+.btn-icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.25s;
+}
+
+.btn-edit {
+  color: #2563eb;
+}
+.btn-edit:hover {
+  background: #e0e7ff;
+  transform: scale(1.1);
+}
+
+.btn-hapus {
+  color: #dc2626;
+}
+.btn-hapus:hover {
+  background: #fee2e2;
+  transform: scale(1.1);
+}
+
+.btn-icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+/* EDIT */
+.btn-edit {
+  color: #2563eb;
+}
+.btn-edit:hover {
+  background: #e0e7ff;
+  transform: scale(1.15);
+}
+
+/* HAPUS */
+.btn-hapus {
+  color: #dc2626;
+}
+.btn-hapus:hover {
+  background: #fee2e2;
+  transform: scale(1.15);
+}
+
+
+
+.profile-form {
+  max-width: 400px;
+}
+
+.profile-big {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+  margin-bottom: 10px;
+}
+
+.foto-wrapper input {
+  margin-bottom: 20px;
+}
+
+.profile-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.header-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.header-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.header-nama {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.header-role {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+}
+
+/* === TOGGLE BAR FIX (ANTI BAR DALAM BAR) === */
+
+/* ===============================
+   TOGGLE BAR FINAL (FIX TOTAL)
+   =============================== */
+
+/* ===============================
+   TOGGLE BAR FINAL (BERSIH & FIX)
+   =============================== */
+
+.toggle-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+
+  padding: 12px 20px;
+  border-radius: 12px;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  width: fit-content;
+  margin-bottom: 20px;
+
+  border: none;
+  box-shadow: none;
+}
+
+.toggle-bar i {
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.toggle-bar:hover i {
+  transform: rotate(90deg);
+}
+
+/* 🔥 INI YANG NGILANGIN BAR DALAM BAR */
+.toggle-bar * {
+  background: transparent !important;
+}
+
+.header {
+  margin-bottom: 40px; /* 🔥 PISAHKAN DARI CARD */
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar {
+  z-index: 1000;
+}
+
+.sidebar a {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.header {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-saran {
+  color: #0ea5e9;
+}
+
+.btn-saran:hover {
+  background: #e0f2fe;
+  transform: scale(1.15);
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 9999; /* 🔥 PALING PENTING */
+}
+
+.sidebar a {
+  pointer-events: auto;
+}
+
+.main {
+  position: relative;
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 30px;
+}
+
+.header,
+.card {
+  position: relative;
+  z-index: 1;
+}
